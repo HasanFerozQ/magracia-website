@@ -45,15 +45,16 @@
 <footer><div class="foot"><div><p class="foot-logo"><img src="/images/1793279692618-magracia-logo.png" alt="Magracia"></p><p>Silk shirts, pants and shrugs for women.</p><p><a href="mailto:support@magracia.com">support@magracia.com</a><br>+92-331-8035-398<br>Block 13, Gulistan-e-Johar,<br>Karachi, 75400, Pakistan</p></div><div><h4>Collections</h4><p><a href="/#col-Women%20Shirt%20Collection">Women Shirt Collection</a><br><a href="/#col-Co-ord%20Sets">Co-ord Sets</a><br><a href="/#col-Women%20Pants%20And%20Trousers">Women Pants And Trousers</a><br><a href="/#col-Women%20Shrug%20Collection">Women Shrug Collection</a><br><a href="/#col-Women%20Jacket%20Collection">Women Jacket Collection</a><br><a href="/#col-Women%20Dresses">Women Dresses</a><br><a href="/#col-Cardigan%20Crochet">Cardigan Crochet</a><br><a href="/#col-On%20Sale%20Bundles">On Sale Bundles</a></p></div><div><h4>Navigate</h4><p><a href="/">Home</a><br><a href="/#collection">Shop</a><br><a href="contact.html">Contact</a><br><a href="https://www.etsy.com/shop/MagraciaOfficial">Etsy Shop</a></p></div><div><h4>Policies &amp; Social</h4><p><a href="privacy.html">Privacy Policy</a><br><a href="refund.html">Refund Policy</a><br><a href="shipping.html">Shipping Policy</a><br><a href="terms.html">Terms of Service</a></p><p><a href="https://www.facebook.com/profile.php?id=61591413465941">Facebook</a><br><a href="https://www.instagram.com/shopmagracia">Instagram</a></p></div></div><p class="foot-bottom">© 2026 MAGRACIA · Buy Now On ETSY</p></footer>
 <script>
 fetch('products.json?v=10').then(r=>r.json()).then(products=>{
+  const pc=n=>n+' piece'+(n===1?'':'s');
   const tiles=document.getElementById('tiles'); const groups={};
   products.forEach(p=>{(groups[p.collection]=groups[p.collection]||[]).push(p)});
-  document.getElementById('colCount').textContent=Object.keys(groups).length+' collections · '+products.length+' pieces';
-  tiles.innerHTML=Object.keys(groups).map(name=>'<a class="tile" href="#col-'+encodeURIComponent(name)+'"><img src="'+groups[name][0].images[0]+'" alt="Magracia '+name+' for women"><span><b>'+name+'</b><i>'+groups[name].length+' pieces</i></span></a>').join('');
+  document.getElementById('colCount').textContent=Object.keys(groups).length+' collections · '+pc(products.length);
+  tiles.innerHTML=Object.keys(groups).map(name=>'<a class="tile" href="#col-'+encodeURIComponent(name)+'"><img src="'+groups[name][0].images[0]+'" alt="Magracia '+name+' for women"><span><b>'+name+'</b><i>'+pc(groups[name].length)+'</i></span></a>').join('');
   const cardAttrs=p=>'data-handle="'+p.handle+'" data-title="'+p.title.replace(/"/g,'')+'" data-collection="'+p.collection+'" data-colours="'+(p.colours||[]).join('|')+'" data-fabric="'+(p.fabric||[]).join('|')+'"';
   const wrap=document.getElementById('collection');
   Object.keys(groups).forEach(name=>{
     const sec=document.createElement('section'); sec.id='col-'+encodeURIComponent(name); sec.className='reveal';
-    sec.innerHTML='<div class="sec-head"><h2>'+name+'</h2><span class="sec-sub">'+groups[name].length+' pieces</span></div><div class="grid">'+groups[name].map(p=>
+    sec.innerHTML='<div class="sec-head"><h2>'+name+'</h2><span class="sec-sub">'+pc(groups[name].length)+'</span></div><div class="grid">'+groups[name].map(p=>
       '<article class="card" '+cardAttrs(p)+'><a href="product.html?handle='+encodeURIComponent(p.handle)+'"><div class="imgwrap"><img src="'+(p.images[0]||'')+'" alt="'+p.title.replace(/"/g,'')+'" loading="lazy"></div></a><div class="card-body"><span class="label">'+p.collection+'</span><h3>'+p.title+'</h3><a class="viewlink" href="product.html?handle='+encodeURIComponent(p.handle)+'">View Piece →</a></div></article>').join('')+'</div>';
     wrap.appendChild(sec);
   });
@@ -119,11 +120,11 @@ fetch('products.json?v=10').then(r=>r.json()).then(products=>{
       const vis=cards.filter(c=>c.style.display!=='none').length;
       sec.style.display=vis?'':'none';
       const sub=sec.querySelector('.sec-sub');
-      if(sub)sub.textContent=filtering?(vis+' of '+cards.length+' pieces'):(cards.length+' pieces');
+      if(sub)sub.textContent=filtering?(vis+' of '+pc(cards.length)):pc(cards.length);
     });
     if(ag){const asec=ag.closest('section'); if(asec)asec.style.display=[...ag.querySelectorAll('.card')].some(c=>c.style.display!=='none')?'':'none';}
     buildArrivalDots();
-    document.getElementById('shopCount').textContent=filtering?('Showing '+shown.size+' of '+products.length+' pieces'):(products.length+' pieces');
+    document.getElementById('shopCount').textContent=filtering?('Showing '+shown.size+' of '+pc(products.length)):pc(products.length);
     document.getElementById('clearFilters').hidden=!filtering;
     let nm=document.getElementById('noMatch');
     if(shown.size===0){
